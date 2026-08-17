@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harvest Hub — Website</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+    <div class="brand">
+        <i class="fas fa-seedling"></i>
+        <span>Harvest Hub</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <!-- dynamically rendered -->
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- ROLE SELECTION -->
+    <div class="screen active" id="screen-role">
+        <div style="max-width:600px; margin: 20px auto;">
+            <h1 style="font-size:32px; text-align:center;">Welcome to Harvest Hub</h1>
+            <p style="text-align:center; color:#6b716b; margin-bottom:12px;">Choose your role to continue</p>
+            <div class="role-selector">
+                <div class="role-card" onclick="selectRole('farmer')" id="role-farmer">
+                    <i class="fas fa-tractor"></i>
+                    <h4>I'm a Farmer</h4>
+                    <p>Sell your produce</p>
+                </div>
+                <div class="role-card" onclick="selectRole('consumer')" id="role-consumer">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h4>I'm a Consumer</h4>
+                    <p>Buy fresh goods</p>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="goToAuth()" id="roleContinueBtn" disabled>
+                Continue <i class="fas fa-arrow-right"></i>
+            </button>
+            <p style="text-align:center; font-size:13px; color:#8a908a; margin-top:12px;">By continuing you agree to our Terms</p>
+        </div>
+    </div>
+
+    <!-- AUTH -->
+    <div class="screen" id="screen-auth">
+        <div style="max-width:480px; margin: 10px auto;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="goToRole()" style="width:auto; padding:6px 14px;">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2 id="authTitle" style="margin:0;">Sign In</h2>
+            </div>
+            <p class="text-muted" id="authSub" style="margin-bottom:16px;">Welcome back</p>
+            <div class="card" style="background:#fafaf7; border:1px dashed #dcdcd2;">
+                <p><i class="fas fa-user-circle" style="color:#2e7d32;"></i> <span id="authRoleDisplay">Farmer</span></p>
+            </div>
+            <div class="card" id="authForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="you@example.com" id="authEmail" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" id="authPassword" />
+                </div>
+                <div id="createExtra" style="display:none; margin-top:10px;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your full name" id="authName" />
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="City, region" id="authLocation" />
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="••••••••" id="authConfirm" />
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="handleAuth()" id="authActionBtn">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="auth-toggle" style="text-align:center; margin-top:14px; font-size:14px;">
+                    <span id="authToggleText">Don't have an account?</span>
+                    <a id="authToggleLink" style="color:#2e7d32; font-weight:600; cursor:pointer;">Create one</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSUMER DASHBOARD -->
+    <div class="screen" id="screen-consumer">
+        <div class="flex-between">
+            <div>
+                <h2>Hello, <span id="consumerName">Consumer</span></h2>
+                <p class="text-muted">Find fresh produce near you</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <span class="badge" id="cartCount">Cart: 0 items</span>
+                <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-consumer-cart')">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </button>
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+            <div class="card">
+                <div class="flex-between">
+                    <h3 class="card-title">Marketplace</h3>
+                    <span class="badge">Fresh</span>
+                </div>
+                <div id="consumerMarketplace">
+                    <div class="empty-state">
+                        <i class="fas fa-store"></i>
+                        <p>No products listed yet.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Quick Actions</h3>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button class="btn btn-outline btn-block" onclick="showScreen('screen-consumer-orders')">
+                        <i class="fas fa-clipboard-list"></i> My Orders
+                    </button>
+                    <button class="btn btn-outline btn-block" onclick="showScreen('screen-consumer-profile')">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSUMER CART -->
+    <div class="screen" id="screen-consumer-cart">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-consumer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Your Cart</h2>
+        </div>
+        <div class="card">
+            <div id="cartItems">
+                <div class="empty-state">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty.</p>
+                </div>
+            </div>
+            <div id="paymentSection" style="display:none;">
+                <div class="payment-summary">
+                    <div class="row"><span>Subtotal</span><span id="cartSubtotal">R0.00</span></div>
+                    <div class="row"><span>Delivery</span><span>R0.00</span></div>
+                    <div class="row total"><span>Total</span><span id="cartTotal">R0.00</span></div>
+                </div>
+                <button class="btn btn-success btn-block" onclick="showScreen('screen-payment')">
+                    <i class="fas fa-lock"></i> Proceed to Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSUMER ORDERS -->
+    <div class="screen" id="screen-consumer-orders">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-consumer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>My Orders</h2>
+        </div>
+        <div class="card" id="consumerOrdersList">
+            <div class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <p>No orders yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSUMER PROFILE -->
+    <div class="screen" id="screen-consumer-profile">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-consumer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Profile</h2>
+        </div>
+        <div class="card" style="text-align:center; padding:28px;">
+            <i class="fas fa-user-circle" style="font-size:64px; color:#2e7d32;"></i>
+            <h3 id="consumerProfileName">Consumer</h3>
+            <p class="text-muted" id="consumerProfileEmail">consumer@example.com</p>
+            <p class="text-muted" id="consumerProfileLocation">Location not set</p>
+        </div>
+        <div class="card">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="consumerEditName" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="consumerEditLocation" placeholder="City, region" />
+            </div>
+            <div class="form-group">
+                <label>Change Password</label>
+                <input type="password" id="consumerEditPassword" placeholder="New password" />
+            </div>
+            <button class="btn btn-primary btn-block" onclick="updateConsumerProfile()">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+        </div>
+        <button class="btn btn-danger btn-block" onclick="goToRole()">
+            <i class="fas fa-sign-out-alt"></i> Log Out
+        </button>
+    </div>
+
+    <!-- FARMER DASHBOARD -->
+    <div class="screen" id="screen-farmer">
+        <div class="flex-between">
+            <div>
+                <h2>Hello, <span id="farmerName">Farmer</span></h2>
+                <p class="text-muted">Manage your produce &amp; orders</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="showScreen('screen-farmer-add')">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+        </div>
+        <div class="grid-3" style="margin:12px 0;">
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:28px; font-weight:700; color:#2e7d32;" id="farmerProductCount">0</div>
+                <div class="text-muted">Products</div>
+            </div>
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:28px; font-weight:700; color:#f5a623;" id="farmerOrderCount">0</div>
+                <div class="text-muted">Orders</div>
+            </div>
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:28px; font-weight:700; color:#388e3c;" id="farmerRevenue">R0</div>
+                <div class="text-muted">Revenue</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="flex-between">
+                <h3 class="card-title">My Products</h3>
+            </div>
+            <div id="farmerProductList">
+                <div class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <p>No products listed. Tap "Add Product" to start.</p>
+                </div>
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+            <button class="btn btn-secondary" onclick="showScreen('screen-farmer-orders')">
+                <i class="fas fa-clipboard-list"></i> Orders
+            </button>
+            <button class="btn btn-secondary" onclick="showScreen('screen-farmer-support')">
+                <i class="fas fa-comments"></i> Support Hub
+            </button>
+            <button class="btn btn-secondary" onclick="showScreen('screen-farmer-profile')">
+                <i class="fas fa-user"></i> Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- FARMER ADD PRODUCT -->
+    <div class="screen" id="screen-farmer-add">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-farmer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Add Product</h2>
+        </div>
+        <div class="card" style="max-width:560px;">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" placeholder="e.g. Spinach, Tomatoes" id="productName" />
+            </div>
+            <div class="form-group">
+                <label>Price (R)</label>
+                <input type="number" placeholder="0.00" id="productPrice" />
+            </div>
+            <div class="form-group">
+                <label>Stock Quantity</label>
+                <input type="number" placeholder="Units available" id="productStock" />
+            </div>
+            <div class="form-group">
+                <label>Pack Size</label>
+                <input type="text" placeholder="e.g. 1kg, bunch, 500g" id="productPack" />
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" placeholder="City / region" id="productLocation" value="Mthatha" />
+            </div>
+            <button class="btn btn-success btn-block" onclick="addProduct()">
+                <i class="fas fa-check"></i> List Product
+            </button>
+        </div>
+    </div>
+
+    <!-- FARMER ORDERS -->
+    <div class="screen" id="screen-farmer-orders">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-farmer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Orders</h2>
+        </div>
+        <div class="card">
+            <div class="flex-between">
+                <span class="badge" id="farmerPendingBadge">Pending: 0</span>
+                <span class="badge badge-orange" id="farmerCompletedBadge">Completed: 0</span>
+            </div>
+            <div id="farmerOrdersList">
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No orders yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FARMER SUPPORT HUB -->
+    <div class="screen" id="screen-farmer-support">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-farmer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Support Hub</h2>
+        </div>
+        <div class="card">
+            <div style="display:flex; gap:10px;">
+                <input type="text" placeholder="Share a tip or update..." style="flex:1; padding:10px 14px; border:1.5px solid #dcdcd2; border-radius:12px; font-size:14px;" id="supportPostInput" />
+                <button class="btn btn-primary" onclick="addSupportPost()">
+                    <i class="fas fa-paper-plane"></i> Post
+                </button>
+            </div>
+        </div>
+        <div class="card" id="supportPosts">
+            <!-- posts injected -->
+        </div>
+    </div>
+
+    <!-- FARMER PROFILE -->
+    <div class="screen" id="screen-farmer-profile">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-farmer')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Profile</h2>
+        </div>
+        <div class="card" style="text-align:center; padding:28px;">
+            <i class="fas fa-user-circle" style="font-size:64px; color:#2e7d32;"></i>
+            <h3 id="farmerProfileName">Farmer</h3>
+            <p class="text-muted" id="farmerProfileEmail">farmer@example.com</p>
+            <p class="text-muted" id="farmerProfileLocation">Mthatha</p>
+        </div>
+        <div class="card">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="farmerEditName" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="farmerEditLocation" placeholder="City, region" />
+            </div>
+            <div class="form-group">
+                <label>Change Password</label>
+                <input type="password" id="farmerEditPassword" placeholder="New password" />
+            </div>
+            <button class="btn btn-primary btn-block" onclick="updateFarmerProfile()">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+        </div>
+        <button class="btn btn-danger btn-block" onclick="goToRole()">
+            <i class="fas fa-sign-out-alt"></i> Log Out
+        </button>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="screen" id="screen-payment">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-consumer-cart')" style="width:auto; padding:6px 14px;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2>Secure Checkout</h2>
+        </div>
+        <div class="card" style="background:#f0f7f0; border-color:#c8e6c9;">
+            <p><i class="fas fa-shield-alt"></i> Your payment is secure</p>
+        </div>
+        <div class="card" style="max-width:480px;">
+            <div class="payment-summary">
+                <div class="row"><span>Subtotal</span><span id="paySubtotal">R0.00</span></div>
+                <div class="row"><span>Delivery</span><span>R0.00</span></div>
+                <div class="row total"><span>Total</span><span id="payTotal">R0.00</span></div>
+            </div>
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div style="display:flex; gap:12px;">
+                <div class="form-group" style="flex:1;">
+                    <label>Expiry</label>
+                    <input type="text" placeholder="MM/YY" />
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label>CVC</label>
+                    <input type="text" placeholder="•••" />
+                </div>
+            </div>
+            <button class="btn btn-success btn-block" onclick="handlePayment()">
+                <i class="fas fa-check-circle"></i> Pay Now
+            </button>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS -->
+    <div class="screen" id="screen-order-success">
+        <div style="text-align:center; padding:40px 10px; max-width:500px; margin:0 auto;">
+            <i class="fas fa-check-circle" style="font-size:72px; color:#2e7d32;"></i>
+            <h2>Order Placed!</h2>
+            <p style="color:#4a4f4a;">Your order has been confirmed.</p>
+            <p style="font-size:15px; color:#6b716b;">Order #<span id="orderIdDisplay">HH-0000</span></p>
+            <div style="display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="showScreen('screen-consumer-orders')">
+                    <i class="fas fa-clipboard-list"></i> View Orders
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('screen-consumer')">
+                    <i class="fas fa-home"></i> Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /main-content -->
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
